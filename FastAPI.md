@@ -75,9 +75,17 @@ services:
 `$ docker-compose up -d`   
 
 
-**2.2.5Check container and **   
+**2.2.5Check container and run**   
 
 `$ docker images`   
 `$ docker ps`   
    
-*https://www.youtube.com/watch?v=gVymPpepQco
+*https://www.youtube.com/watch?v=gVymPpepQco   
+   
+```zsh
+$docker main:app --reload
+```
+   
+and check 127.0.0.1:[yourport]/docs
+
+## FastAPI 
