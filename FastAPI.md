@@ -6,7 +6,7 @@
 ## 2.FastAPI setting
 ### 2.1 FastAPI basic
 **2.1.1 Install FasAPI**   
-`$pip install fastapi`   
+`$pip install fastapi`   or
 `$pip3 install fastapi`//this is for python version3
    
 **2.1.2.For Fast Api production**   
@@ -18,21 +18,26 @@
 And exit terminal, reopen it.   
    
 Check version :   
-`$python --version`     
+```zsh
+$python --version
+```  
 `Python 3.9.5`   
    
 **2.1.3Check fastapi**   
    
 Create main.py   
-*****************************   
+``` 
 from fastapi import FastAPI   
   app = FastAPI()   
+
   @app.get("/")   
  def read_root():    
     return {"Hello": "World"}
-*****************************
+```
 Terminal   
-`$ uvicorn main:app --reload `   
+```zsh
+$ uvicorn main:app --reload 
+``` 
  check 127.0.0.1:8000   
    
    
@@ -41,9 +46,11 @@ Terminal
 `$mkdir project-name`   
 
 **2.2.2Create Dockerfile**    
-`$touch Dockerfile`   
+```zsh
+$touch Dockerfile 
+```
 Dockerfile
-****************************
+```
 FROM python:3.7   
 
 RUN pip install fastapi uvicorn   
@@ -53,12 +60,12 @@ EXPOSE 80
 COPY ./app /app   
 
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "80"]   
-*****************************
+```
 
 **2.2.3Create docker-compse.yml**   
    
 docker-compse.yml
-****************************
+```
 version: '3'   
 services:    
     core-api:    
@@ -68,18 +75,18 @@ services:
             - "8000:8080"   
         volumes:    
             - ./app:/app   
-****************************
+```
 
 **2.2.4Follow command terminal**   
-
-`$ docker-compose up -d`   
-
+```zsh
+$ docker-compose up -d  
+```
 
 **2.2.5Check container and run**   
-
-`$ docker images`   
-`$ docker ps`   
-   
+```zsh
+$ docker images   
+$ docker ps
+```
 *https://www.youtube.com/watch?v=gVymPpepQco   
    
 ```zsh
