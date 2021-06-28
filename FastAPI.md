@@ -185,6 +185,7 @@ async def update_item(
     results = {"item_id": item_id, "item": item}
     return results
 ```
+And check 127.0.0.1:[your port]/docs or   
+127.0.0.1:[your port]/redoc
 
-you can get example code 3 at docs/app/json_object_schema.   
-and the other examples are https://fastapi.tiangolo.com/tutorial/schema-extra-example/.   
+>you can get example code 3 at docs/app/json_object_schema. and the other examples are https://fastapi.tiangolo.com/tutorial/schema-extra-example/.   
