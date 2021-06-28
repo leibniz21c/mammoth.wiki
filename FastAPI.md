@@ -86,6 +86,6 @@ services:
 $docker main:app --reload
 ```
    
-and check 127.0.0.1:[yourport]/docs
-
+and check 127.0.0.1:[yourport]/docs   
+this is way to DocsUI
 ## FastAPI 
