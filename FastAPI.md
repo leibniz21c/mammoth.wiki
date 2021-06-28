@@ -1,21 +1,21 @@
 ### Fast api Document
 
 ## 1.Install Fast Api
-`$pip install fastapi or `
-`$pip3 install fastapi	//this is for python version3`
+`$pip install fastapi`
+`$pip3 install fastapi`//this is for python version3
 
-—For Fast Api production—
-$pip install unicorn	//python version2
-$pip install hypercorn
+## 2.For Fast Api production
+`$pip install unicorn`	//python version2
+`$pip install hypercorn`
 
-*If you want to change python default version
-$ln -s -f /usr/local/bin/python3.9 /usr/local/bin/python
+# *If you want to change python default version
+`$ln -s -f /usr/local/bin/python3.9 /usr/local/bin/python`
 
 And exit terminal, reopen it.
 
 Check version : 
-$python --version
-Python 3.9.5
+`$python --version`\n
+`Python 3.9.5`
 
 
 —Check fastapi—
