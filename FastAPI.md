@@ -23,12 +23,12 @@ Check version :
    
 Create main.py   
 *****************************   
-main.py   
-from fastapi import FastAPI   
-  app = FastAPI()   
-  @app.get("/")   
- def read_root():    
-    return {"Hello": "World"}
+`main.py   `
+`from fastapi import FastAPI   `
+  `app = FastAPI()   `
+  `@app.get("/")   `
+ `def read_root():    `
+    `return {"Hello": "World"}`
 *****************************
 Terminal   
 `$ uvicorn main:app --reload `   
