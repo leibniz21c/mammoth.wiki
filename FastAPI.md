@@ -18,15 +18,15 @@
 And exit terminal, reopen it.   
    
 Check version :   
-```zsh
-$python --version
+```shell
+python --version
 ```  
 `Python 3.9.5`   
    
 **2.1.3Check fastapi**   
    
 Create main.py   
-``` 
+``` python
 from fastapi import FastAPI   
   app = FastAPI()   
 
@@ -35,8 +35,8 @@ from fastapi import FastAPI
     return {"Hello": "World"}
 ```
 Terminal   
-```zsh
-$ uvicorn main:app --reload 
+```shell
+uvicorn main:app --reload 
 ``` 
  check 127.0.0.1:8000   
    
@@ -46,8 +46,8 @@ $ uvicorn main:app --reload
 `$mkdir project-name`   
 
 **2.2.2Create Dockerfile**    
-```zsh
-$touch Dockerfile 
+```shell
+touch Dockerfile 
 ```
 Dockerfile
 ```
@@ -65,7 +65,7 @@ CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "80"]
 **2.2.3Create docker-compse.yml**   
    
 docker-compse.yml
-```
+```yml
 version: '3'   
 services:    
     core-api:    
@@ -78,8 +78,8 @@ services:
 ```
 
 **2.2.4Follow command terminal**   
-```zsh
-$ docker-compose up -d  
+```shell
+docker-compose up -d  
 ```
 
 **2.2.5Check container and run**   
@@ -89,8 +89,8 @@ $ docker ps
 ```
 *https://www.youtube.com/watch?v=gVymPpepQco   
    
-```zsh
-$docker main:app --reload
+```shell
+docker main:app --reload
 ```
    
 and check 127.0.0.1:[yourport]/docs   
@@ -99,7 +99,7 @@ this is way to DocsUI
 >FastAPI create schema 3 ways
 
 ### 1.
-```py
+```python
 ...
 from pydantic import BaseModel
 ...
@@ -123,7 +123,7 @@ class Item(BaseModel):
 ```
 
 ### 2
-```py
+```python
 from pydantic import BaseModel, Field
 ...
 class Item(BaseModel):
@@ -135,7 +135,7 @@ class Item(BaseModel):
 ```
 
 ### 3
-```py
+```python
 ...
 from fastapi import Body, FastAPI
 from pydantic import BaseModel
