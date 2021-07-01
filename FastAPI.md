@@ -83,9 +83,9 @@ docker-compose up -d
 ```
 
 **2.2.5Check container and run**   
-```zsh
-$ docker images   
-$ docker ps
+```sehll
+docker images   
+docker ps
 ```
 *https://www.youtube.com/watch?v=gVymPpepQco   
    
