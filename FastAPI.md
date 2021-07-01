@@ -189,3 +189,56 @@ And check 127.0.0.1:[your port]/docs or
 127.0.0.1:[your port]/redoc
 
 >you can get example code 3 at docs/app/json_object_schema. and the other examples are https://fastapi.tiangolo.com/tutorial/schema-extra-example/.   
+
+## POST JSON object
+code
+```python
+from typing import Optional
+
+from fastapi import FastAPI
+from pydantic import BaseModel
+
+
+class Item(BaseModel):
+    name: str
+    description: Optional[str] = None
+    price: float
+    tax: Optional[float] = None
+
+
+app = FastAPI()
+
+
+@app.post("/items/")
+async def create_item(item: Item):
+    item_dict = item.dict()
+    if item.tax:
+        price_with_tax = item.price + item.tax
+        item_dict.update({"price_with_tax": price_with_tax})
+    return item_dict
+```
+and use `curl` command
+
+```shell
+curl -X 'POST' \
+  'http://127.0.0.1:8000/items/' \
+  -H 'accept: application/json' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "name": "foo",   
+  "description": "foo",   
+  "price": 10,
+  "tax": 20
+}'
+
+```
+
+then you can get
+
+```shell
+{"name":"foo","description":"foo","price":10.0,"tax":20.0,"price_with_tax":30.0}
+```
+
+and check 127.0.0.1/[your port]/docs.   
+
+you can try here.
