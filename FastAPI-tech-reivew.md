@@ -5,11 +5,11 @@
 
 ## 2.FastAPI setting
 ### 2.1 FastAPI basic
-**2.1.1 Install FasAPI**   
+**2.1.1. Install FasAPI**   
 `$pip install fastapi`   or
 `$pip3 install fastapi`//this is for python version3
    
-**2.1.2.For Fast Api production**   
+**2.1.2. For Fast Api production**   
 `$pip install unicorn`	//python version2   
 `$pip install hypercorn`   
    
@@ -23,29 +23,29 @@ python --version
 ```  
 `Python 3.9.5`   
    
-**2.1.3Check fastapi**   
+**2.1.3. Check fastapi**   
    
 Create main.py   
 ``` python
 from fastapi import FastAPI   
-  app = FastAPI()   
+app = FastAPI()   
 
-  @app.get("/")   
- def read_root():    
+@app.get("/")   
+def read_root():   
     return {"Hello": "World"}
 ```
 Terminal   
 ```shell
 uvicorn main:app --reload 
 ``` 
- check 127.0.0.1:8000   
+check 127.0.0.1:8000   
    
    
-### 2.2FastAPI For Docker
-**2.2.1Create API DIR**   
+### 2.2. FastAPI For Docker
+**2.2.1. Create API DIR**   
 `$mkdir project-name`   
 
-**2.2.2Create Dockerfile**    
+**2.2.2. Create Dockerfile**    
 ```shell
 touch Dockerfile 
 ```
@@ -62,7 +62,7 @@ COPY ./app /app
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "80"]   
 ```
 
-**2.2.3Create docker-compse.yml**   
+**2.2.3. Create docker-compse.yml**   
    
 docker-compse.yml
 ```yml
@@ -77,12 +77,12 @@ services:
             - ./app:/app   
 ```
 
-**2.2.4Follow command terminal**   
+**2.2.4. Follow command terminal**   
 ```shell
 docker-compose up -d  
 ```
 
-**2.2.5Check container and run**   
+**2.2.5. Check container and run**   
 ```sehll
 docker images   
 docker ps
