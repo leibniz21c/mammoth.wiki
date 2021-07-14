@@ -244,7 +244,7 @@ and check 127.0.0.1/[your port]/docs.
 you can try this here.
 
 
-##POST JSON Object with java code
+## POST JSON Object with java code
 
 ```java
 import java.io.BufferedReader;
