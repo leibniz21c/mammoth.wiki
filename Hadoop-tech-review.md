@@ -15,6 +15,9 @@ YARN has the following characteristics:
 * Workload expansion
 * MapReduce Compatibility
 
+![yarn architecture]( https://s3-ap-northeast-2.amazonaws.com/opentutorials-user-file/module/2926/6736.png)
+
+
 ## 5. Install
 (Additional scheduled)
 Ref.: https://excelsior-cjh.tistory.com/73
