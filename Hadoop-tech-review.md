@@ -140,6 +140,22 @@ Response Body
    }
 }
 ```
+
+### Elements Required
+**URI**
+```http://<rm http address:port>/ws/v1/cluster/metrics```
+**Elements:**
+reservedMB The amount of memory reserved in MB
+availableMB: The amount of memory available in MB
+allocatedMB: The amount of memory allocated in MB
+totalMB	long	The amount of total memory in MB
+reservedVirtualCores	long	The number of reserved virtual cores
+availableVirtualCores	long	The number of available virtual cores
+allocatedVirtualCores	long	The number of allocated virtual cores
+totalVirtualCores	long	The total number of virtual cores
+
+
+
 ## 5. Install
 (Additional scheduled)
 Ref.: https://excelsior-cjh.tistory.com/73
