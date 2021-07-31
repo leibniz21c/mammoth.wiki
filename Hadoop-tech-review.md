@@ -141,14 +141,18 @@ Response Body
 }
 ```
 
-### Elements Required
-**URI**
+## 5.Required API
+### Cluster Metrics API
+The cluster metrics resource provides some overall metrics about the cluster.
+
+* **URI**
 ```
 http://<rm http address:port>/ws/v1/cluster/metrics
 ```
-The cluster metrics resource provides some overall metrics about the cluster.
 
-**Some Elements:**
+* **Some Elements:**
+
+
 |Item|Data Type|Description|
 |-----|---|---|
 |reservedMB|long|The amount of memory reserved in MB|
@@ -164,15 +168,18 @@ The cluster metrics resource provides some overall metrics about the cluster.
 |lostNodes	|int	|The number of lost nodes|
 |unhealthyNodes	|int	|The number of unhealthy nodes|
 
+<br>
+<br>
 
+### Cluster Nodes API
+With the Nodes API, you can obtain a collection of resources, each of which represents a node. When you run a GET operation on this resource, you obtain a collection of Node Objects.
 
-**URI**
+* **URI**
 ```
 http://<rm http address:port>/ws/v1/cluster/nodes
 ```
-With the Nodes API, you can obtain a collection of resources, each of which represents a node. When you run a GET operation on this resource, you obtain a collection of Node Objects.
 
-**Some Elements**
+* **Some Elements**
 ```
 {
   "nodes":
@@ -199,14 +206,19 @@ With the Nodes API, you can obtain a collection of resources, each of which repr
 }
 ```
 
+<br>
+<br>
 
-**URI**
+### Cluster Node API
+Use the following URI to obtain a Node Object, from a node identified by the nodeid value.
+
+* **URI**
 ```
 http://<rm http address:port>/ws/v1/cluster/nodes/{nodeid}
 ```
-Use the above URI to obtain a Node Object, from a node identified by the nodeid value.
 
-**Some elements**
+* **Some elements**
+
 |Item|Data Type|Description|
 |-----|---|---|
 |rack	|string	|The rack location of this node|
@@ -216,8 +228,11 @@ Use the above URI to obtain a Node Object, from a node identified by the nodeid 
 |usedVirtualCores	|long	|The total number of vCores currently used on the node|
 |availableVirtualCores	|long	|The total number of vCores available on the node|
 
+<br>
+<br>
 
-## 5. Install
+
+## 6. Install
 (Additional scheduled)
 Ref.: https://excelsior-cjh.tistory.com/73
 
