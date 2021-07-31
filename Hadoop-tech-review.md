@@ -143,17 +143,78 @@ Response Body
 
 ### Elements Required
 **URI**
-```http://<rm http address:port>/ws/v1/cluster/metrics```
-**Elements:**
-reservedMB The amount of memory reserved in MB
-availableMB: The amount of memory available in MB
-allocatedMB: The amount of memory allocated in MB
-totalMB	long	The amount of total memory in MB
-reservedVirtualCores	long	The number of reserved virtual cores
-availableVirtualCores	long	The number of available virtual cores
-allocatedVirtualCores	long	The number of allocated virtual cores
-totalVirtualCores	long	The total number of virtual cores
+```
+http://<rm http address:port>/ws/v1/cluster/metrics
+```
+The cluster metrics resource provides some overall metrics about the cluster.
 
+**Some Elements:**
+|Item|Data Type|Description|
+|-----|---|---|
+|reservedMB|long|The amount of memory reserved in MB|
+|availableMB|long|The amount of memory available in MB|
+|allocatedMB|long|The amount of memory allocated in MB|
+|totalMB|long|The amount of total memory in MB|
+|reservedVirtualCores|long|The number of reserved virtual cores|
+|availableVirtualCores|long|The number of available virtual cores|
+|allocatedVirtualCores	|long	|The number of allocated virtual cores|
+|totalVirtualCores	|long	|The total number of virtual cores|
+|totalNodes	|int	|The total number of nodes|
+|activeNodes	|int	|The number of active nodes|
+|lostNodes	|int	|The number of lost nodes|
+|unhealthyNodes	|int	|The number of unhealthy nodes|
+
+
+
+**URI**
+```
+http://<rm http address:port>/ws/v1/cluster/nodes
+```
+With the Nodes API, you can obtain a collection of resources, each of which represents a node. When you run a GET operation on this resource, you obtain a collection of Node Objects.
+
+**Some Elements**
+```
+{
+  "nodes":
+  {
+    "node":
+    [
+      {
+        "rack":"\/default-rack",
+        "state":"NEW",
+        "id":"h2:1235",
+        "nodeHostName":"h2",
+        "nodeHTTPAddress":"h2:2",
+        "healthStatus":"Healthy",
+        "lastHealthUpdate":1324056895432,
+        "healthReport":"Healthy",
+        "numContainers":0,
+        "usedMemoryMB":0,
+        "availMemoryMB":8192,
+        "usedVirtualCores":0,
+        "availableVirtualCores":8
+      },
+    ]
+  }
+}
+```
+
+
+**URI**
+```
+http://<rm http address:port>/ws/v1/cluster/nodes/{nodeid}
+```
+Use the above URI to obtain a Node Object, from a node identified by the nodeid value.
+
+**Some elements**
+|Item|Data Type|Description|
+|-----|---|---|
+|rack	|string	|The rack location of this node|
+|state	|string	|State of the node - valid values are: NEW, RUNNING, UNHEALTHY, DECOMMISSIONED, LOST, REBOOTED|
+|usedMemoryMB	|long	|The total amount of memory currently used on the node (in MB)|
+|availMemoryMB	|long	|The total amount of memory currently available on the node (in MB)|
+|usedVirtualCores	|long	|The total number of vCores currently used on the node|
+|availableVirtualCores	|long	|The total number of vCores available on the node|
 
 
 ## 5. Install
