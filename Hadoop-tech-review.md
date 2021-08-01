@@ -18,129 +18,6 @@ YARN has the following characteristics:
 ![yarn architecture]( https://s3-ap-northeast-2.amazonaws.com/opentutorials-user-file/module/2926/6738.png)
 >Yarn - https://opentutorials.org/module/2926/17248
 
-### Yarn Resource Manager Json Response
-1. node object   
-HTTP Request   
-```
-  GET http://<rm http address:port>/ws/v1/cluster/nodes
-```
-
-Response Header
-```
-  HTTP/1.1 200 OK
-  Content-Type: application/json
-  Transfer-Encoding: chunked
-  Server: Jetty(6.1.26)
-```
-Response Body
-```json
-{
-  "nodes":
-  {
-    "node":
-    [
-      {
-        "rack":"\/default-rack",
-        "state":"NEW",
-        "id":"h2:1235",
-        "nodeHostName":"h2",
-        "nodeHTTPAddress":"h2:2",
-        "healthStatus":"Healthy",
-        "lastHealthUpdate":1324056895432,
-        "healthReport":"Healthy",
-        "numContainers":0,
-        "usedMemoryMB":0,
-        "availMemoryMB":8192,
-        "usedVirtualCores":0,
-        "availableVirtualCores":8
-      },
-      {
-        "rack":"\/default-rack",
-        "state":"NEW",
-        "id":"h1:1234",
-        "nodeHostName":"h1",
-        "nodeHTTPAddress":"h1:2",
-        "healthStatus":"Healthy",
-        "lastHealthUpdate":1324056895092,
-        "healthReport":"Healthy",
-        "numContainers":0,
-        "usedMemoryMB":0,
-        "availMemoryMB":8192,
-        "usedVirtualCores":0,
-        "availableVirtualCores":8
-      }
-    ]
-  }
-}
-```
-
-2.container object
-HTTP Request
-```
-  GET http://<nm http address:port>/ws/v1/node/containers
-```
-
-Response Body
-```json
-{
-   "containers" : {
-      "container" : [
-         {
-            "nodeId" : "host.domain.com:8041",
-            "totalMemoryNeededMB" : 2048,
-            "totalVCoresNeeded" : 1,
-            "state" : "RUNNING",
-            "diagnostics" : "",
-            "containerLogsLink" : "http://host.domain.com:8042/node/containerlogs/container_1326121700862_0006_01_000001/user1",
-            "user" : "user1",
-            "id" : "container_1326121700862_0006_01_000001",
-            "exitCode" : -1000
-         },
-         {
-            "nodeId" : "host.domain.com:8041",
-            "totalMemoryNeededMB" : 2048,
-            "totalVCoresNeeded" : 2,
-            "state" : "RUNNING",
-            "diagnostics" : "",
-            "containerLogsLink" : "http://host.domain.com:8042/node/containerlogs/container_1326121700862_0006_01_000003/user1",
-            "user" : "user1",
-            "id" : "container_1326121700862_0006_01_000003",
-            "exitCode" : -1000
-         }
-      ]
-   }
-}
-```
-3.app object
-HTTP Request
-```
-GET http://<nm http address:port>/ws/v1/node/apps
-```
-
-Response Body
-```json
-{
-   "apps" : {
-      "app" : [
-         {
-            "containerids" : [
-               "container_1326121700862_0003_01_000001",
-               "container_1326121700862_0003_01_000002"
-            ],
-            "user" : "user1",
-            "id" : "application_1326121700862_0003",
-            "state" : "RUNNING"
-         },
-         {
-            "user" : "user1",
-            "id" : "application_1326121700862_0002",
-            "state" : "FINISHED"
-         }
-      ]
-   }
-}
-```
-
 ## 5.Required API
 ### Cluster Metrics API
 The cluster metrics resource provides some overall metrics about the cluster.
@@ -231,6 +108,132 @@ http://<rm http address:port>/ws/v1/cluster/nodes/{nodeid}
 <br>
 <br>
 
+
+### node object   
+
+HTTP Request   
+```
+  GET http://<rm http address:port>/ws/v1/cluster/nodes
+```
+
+Response Header
+```
+  HTTP/1.1 200 OK
+  Content-Type: application/json
+  Transfer-Encoding: chunked
+  Server: Jetty(6.1.26)
+```
+Response Body
+```json
+{
+  "nodes":
+  {
+    "node":
+    [
+      {
+        "rack":"\/default-rack",
+        "state":"NEW",
+        "id":"h2:1235",
+        "nodeHostName":"h2",
+        "nodeHTTPAddress":"h2:2",
+        "healthStatus":"Healthy",
+        "lastHealthUpdate":1324056895432,
+        "healthReport":"Healthy",
+        "numContainers":0,
+        "usedMemoryMB":0,
+        "availMemoryMB":8192,
+        "usedVirtualCores":0,
+        "availableVirtualCores":8
+      },
+      {
+        "rack":"\/default-rack",
+        "state":"NEW",
+        "id":"h1:1234",
+        "nodeHostName":"h1",
+        "nodeHTTPAddress":"h1:2",
+        "healthStatus":"Healthy",
+        "lastHealthUpdate":1324056895092,
+        "healthReport":"Healthy",
+        "numContainers":0,
+        "usedMemoryMB":0,
+        "availMemoryMB":8192,
+        "usedVirtualCores":0,
+        "availableVirtualCores":8
+      }
+    ]
+  }
+}
+```
+
+### container object   
+
+HTTP Request
+```
+  GET http://<nm http address:port>/ws/v1/node/containers
+```
+
+Response Body
+```json
+{
+   "containers" : {
+      "container" : [
+         {
+            "nodeId" : "host.domain.com:8041",
+            "totalMemoryNeededMB" : 2048,
+            "totalVCoresNeeded" : 1,
+            "state" : "RUNNING",
+            "diagnostics" : "",
+            "containerLogsLink" : "http://host.domain.com:8042/node/containerlogs/container_1326121700862_0006_01_000001/user1",
+            "user" : "user1",
+            "id" : "container_1326121700862_0006_01_000001",
+            "exitCode" : -1000
+         },
+         {
+            "nodeId" : "host.domain.com:8041",
+            "totalMemoryNeededMB" : 2048,
+            "totalVCoresNeeded" : 2,
+            "state" : "RUNNING",
+            "diagnostics" : "",
+            "containerLogsLink" : "http://host.domain.com:8042/node/containerlogs/container_1326121700862_0006_01_000003/user1",
+            "user" : "user1",
+            "id" : "container_1326121700862_0006_01_000003",
+            "exitCode" : -1000
+         }
+      ]
+   }
+}
+```
+
+### app object
+
+HTTP Request
+```
+GET http://<nm http address:port>/ws/v1/node/apps
+```
+
+Response Body
+```json
+{
+   "apps" : {
+      "app" : [
+         {
+            "containerids" : [
+               "container_1326121700862_0003_01_000001",
+               "container_1326121700862_0003_01_000002"
+            ],
+            "user" : "user1",
+            "id" : "application_1326121700862_0003",
+            "state" : "RUNNING"
+         },
+         {
+            "user" : "user1",
+            "id" : "application_1326121700862_0002",
+            "state" : "FINISHED"
+         }
+      ]
+   }
+}
+```
 
 ## 6. Install
 (Additional scheduled)
