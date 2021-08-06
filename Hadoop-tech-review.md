@@ -234,8 +234,22 @@ Response Body
    }
 }
 ```
+## 6. Error log
+### hadoop standard error log file
 
-## 6. Install
+```
+%HADOOP_LOG_DIR%/userlogs/<job-id>/attempt_<job-id>_<map-or-reduce>_<attempt-id>/stderr
+```
+``` bash
+$ cat stderr
+some useful information
+```
+### standard error log
+```
+%HADOOP_LOG_DIR%/userlogs/**/stderr
+```
+https://beyondj2ee.wordpress.com/2013/05/08/hadoop%EC%9D%98-%EB%A1%9C%EA%B7%B8%ED%8C%8C%EC%9D%BC%EC%9D%80-%EC%96%B4%EB%94%94%EC%97%90-%EC%9E%88%EB%8A%94%EA%B0%80/ <-- hadoop log file
+## 7. Install
 (Additional scheduled)
 Ref.: https://excelsior-cjh.tistory.com/73
 
