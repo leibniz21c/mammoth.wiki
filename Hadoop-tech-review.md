@@ -248,6 +248,11 @@ some useful information
 ```
 %HADOOP_LOG_DIR%/userlogs/**/stderr
 ```
+### change log directory
+$HADOOP_HOME/etc/hadoop/hadoop-env.sh
+```
+# export HADOOP_LOG_DIR=${HADOOP_HOME}/logs
+```
 https://beyondj2ee.wordpress.com/2013/05/08/hadoop%EC%9D%98-%EB%A1%9C%EA%B7%B8%ED%8C%8C%EC%9D%BC%EC%9D%80-%EC%96%B4%EB%94%94%EC%97%90-%EC%9E%88%EB%8A%94%EA%B0%80/ <-- hadoop log file
 ## 7. Install
 (Additional scheduled)
