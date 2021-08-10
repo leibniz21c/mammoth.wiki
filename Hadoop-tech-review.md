@@ -234,6 +234,22 @@ Response Body
    }
 }
 ```
+
+### What we taking
+----yarn----
+```
+1. active node 수 => cluster_runnging_nodes = yarn.cluster_nodes({"states":"RUNNING"})의 리스트 개수 뽑으면 됨.
+2. Decomimised node수 => 위의 state:DECOMMISSIONED로 수정후 개수.
+3. Lost node 수 =>  state:LOST
+
+=====> 기타 5가지 옵션이 더 있음, NEW/UNHEALTHY,LOST,REBOOTED,SHUTDOWN
+===== >
+
+4. Apps Pending | Running 그래프 => cluster_appstatistics_specific = yarn.cluster_appstatistics({"states":"accepted,running,finished","applicationTypes":""})에서 각 상태에 대한 앱 개수가 나옴.
+5. App Failed | Killed 그래프 => 위의 state: faild, killed 로 수정.
+6. Allocated CPUs 그래프 => cluster_metrics의  "availableVirtualCores", "allocatedVirtualCores" 활용.
+7. Cluster memory 그래프 => cluster_metrics의 "availableMB" "allocatedMB" 활용.
+```
 ## 6. Error log
 ### hadoop standard error log file
 
